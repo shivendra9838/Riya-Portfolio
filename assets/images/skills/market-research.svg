@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">Market Research</title>
+  <rect width="48" height="48" rx="10" fill="#e3f2fd"/>
+  <circle cx="21" cy="21" r="10" fill="#ffffff" stroke="#1565c0" stroke-width="3"/>
+  <path d="M29 29l8 8" fill="none" stroke="#1565c0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M16 22l4 4 7-10" fill="none" stroke="#43a047" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 12h18" fill="none" stroke="#90caf9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 36h12" fill="none" stroke="#90caf9" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,104 +1,22 @@
 [
-   {
-    "name": "Fancy Garments",
-    "desc": "Fancy Garments is a full-stack MERN e-commerce platform with secure payments, order tracking, admin dashboard, multi-language support, and an AI-powered chatbot",
-    "image": "fancy",
-    "category": "mern",
-    "links": {
-      "view": "https://garmentsin.vercel.app/",
-      "code": "https://github.com/shivendra9838/Fancy-Garments-in-ReactJS"
-    }
-  },
     {
-    "name": "Travel Website",
-    "desc": "Every Travel is a responsive travel website with destination search, booking, cart checkout, and an admin panel for real-time user management.",
-    "image": "flipkartmern",
-    "category": "mern",
-    "links": {
-      "view": "https://travel-admin-panel.surge.sh/",
-      "code": "https://github.com/shivendra9838/Travel-Website-Using-HTML-CSS-Javascript?tab=readme-ov-file"
+        "name": "Impact of Social Media on Consumer Behaviour",
+        "desc": "Independent research study on how social media influences consumer buying behaviour across digital touchpoints.",
+        "image": "social.jpeg",
+        "category": "research",
+        "links": {
+            "view": "#",
+            "code": "#"
+        }
+    },
+    {
+        "name": "Sales & Pricing Analysis - R Bags Pvt Ltd",
+        "desc": "Field project covering client interactions, order processing, sales analysis, pricing analysis, and profit-margin impact.",
+        "image": "Sales (1).jpeg",
+        "category": "finance",
+        "links": {
+            "view": "#",
+            "code": "#"
+        }
     }
-  },
-  {
-    "name": "Online Book Store",
-    "desc": "This site has been made using PHP with MYSQL (procedure functions)! The layout use Bootstrap to make it more responsive. It's just a simple web.site to buy and sell books.",
-    "image": "reactprojects",
-    "category": "PHP",
-    "links": {
-      "view": "https://online-cse-book-store.vercel.app/",
-      "code": "https://github.com/shivendra9838/Online-CSE-Book-Store"
-    }
-  },
-  {
-  "name": "Learning Management System",
-    "desc": "A Web Based Learning Managenent System. This Project is developed using HTML, CSS, Javascript. this project aims to create a cooperative platform that bridges people together and helps them to learn.",
-    "image": "flipkartphp",
-    "category": "Simple",
-    "links": {
-      "view": "https://github.com/shivendra9838/Learning-Management-System-HTML-CSS/tree/main/priyanshu",
-      "code": "https://github.com/shivendra9838/Learning-Management-System-HTML-CSS/tree/main/priyanshu"
-    }
-  },
-
-  {
-    "name": "AI Safety Incident Dashboard",
-    "desc": "Build a simple interactive interface to demonstrate core frontend skills—UI, user interaction, state management, and input handling—aligned with HumanChain's AI safety mission.",
-    "image": "Ai",
-    "category": "Ai",
-    "links": {
-      "view": "https://aidasboard.netlify.app/",
-      "code": "https://github.com/-sable/weatherly-android"
-    }
-  },
- 
-  {
-    "name": "Furniture-Store",
-    "desc": "Furnish Your Dream Home is an online furniture store with customizable products, a 3D room planner, and a seamless shopping experience.",
-    "image": "furniture",
-    "category": "mern",
-    "links": {
-      "view": "https://truthful-stranger-production.up.railway.app/",
-      "code": "https://github.com/shivendra9838/Furniture-Website-in-Laravel"
-    }
-  },
-  {
-    "name": "Fitness Management System",
-    "desc": "Developed a console-based fitness management system in C to manage client records, workout schedules, and membership details.",
-    "image": "resumegen",
-    "category": "basicweb",
-    "links": {
-      "view": "https://github.com/shivendra9838/Fitness-Management-System-in-C",
-      "code": "https://github.com/shivendra9838/Fitness-Management-System-in-C"
-    }
-  },
-     {
-    "name": "Fancy Garments",
-    "desc": "Fancy Garments is a full-stack MERN e-commerce platform with secure payments, order tracking, admin dashboard, multi-language support, and an AI-powered chatbot",
-    "image": "fancy",
-    "category": "mern",
-    "links": {
-      "view": "https://garmentsin.vercel.app/",
-      "code": "https://github.com/shivendra9838/Fancy-Garments-in-ReactJS"
-    }
-  },
-  {
-    "name": "Online Book Store",
-    "desc": "This site has been made using PHP with MYSQL (procedure functions)! The layout use Bootstrap to make it more responsive. It's just a simple web.site to buy and sell books.",
-    "image": "reactprojects",
-    "category": "android",
-    "links": {
-      "view": "https://online-cse-book-store.vercel.app/",
-      "code": "https://github.com/shivendra9838/Online-CSE-Book-Store"
-    }
-  },
-  {
-    "name": "Learning Management System",
-    "desc": "A Web Based Learning Managenent System. This Project is developed using HTML, CSS, Javascript. this project aims to create a cooperative platform that bridges people together and helps them to learn.",
-    "image": "flipkartphp",
-    "category": "lamp",
-    "links": {
-      "view": "https://github.com/shivendra9838/Learning-Management-System-HTML-CSS/tree/main/priyanshu",
-      "code": "https://github.com/shivendra9838/Learning-Management-System-HTML-CSS/tree/main/priyanshu"
-    }
-  }
 ]

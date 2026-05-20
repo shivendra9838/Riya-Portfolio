@@ -1,58 +1,78 @@
-$(document).ready(function () {
+function initMainNavigation() {
+    const menu = document.querySelector('#menu');
+    const navbar = document.querySelector('.navbar');
+    const scrollTop = document.querySelector('#scroll-top');
 
-    $('#menu').click(function () {
-        $(this).toggleClass('fa-times');
-        $('.navbar').toggleClass('nav-toggle');
-    });
+    if (menu && navbar) {
+        menu.addEventListener('click', function () {
+            menu.classList.toggle('fa-times');
+            navbar.classList.toggle('nav-toggle');
+            menu.textContent = menu.classList.contains('fa-times') ? '×' : '☰';
+        });
+    }
 
-    $(window).on('scroll load', function () {
-        $('#menu').removeClass('fa-times');
-        $('.navbar').removeClass('nav-toggle');
+    function handleScroll() {
+        if (menu) {
+            menu.classList.remove('fa-times');
+            menu.textContent = '☰';
+        }
+        if (navbar) navbar.classList.remove('nav-toggle');
 
-        if (window.scrollY > 60) {
-            document.querySelector('#scroll-top').classList.add('active');
+        if (scrollTop && window.scrollY > 60) {
+            scrollTop.classList.add('active');
         } else {
-            document.querySelector('#scroll-top').classList.remove('active');
+            if (scrollTop) scrollTop.classList.remove('active');
         }
 
         // scroll spy
-        $('section').each(function () {
-            let height = $(this).height();
-            let offset = $(this).offset().top - 200;
-            let top = $(window).scrollTop();
-            let id = $(this).attr('id');
+        document.querySelectorAll('section').forEach(function (section) {
+            let height = section.offsetHeight;
+            let offset = section.offsetTop - 200;
+            let top = window.scrollY;
+            let id = section.getAttribute('id');
 
             if (top > offset && top < offset + height) {
-                $('.navbar ul li a').removeClass('active');
-                $('.navbar').find(`[href="#${id}"]`).addClass('active');
+                document.querySelectorAll('.navbar ul li a').forEach(link => link.classList.remove('active'));
+                const activeLink = document.querySelector(`.navbar [href="#${id}"]`);
+                if (activeLink) activeLink.classList.add('active');
             }
         });
-    });
+    }
 
-    // smooth scrolling (disabled for work-experience section)
-    $('a[href*="#"]').on('click', function (e) {
-        var target = $(this).attr('href');
-        
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('load', handleScroll);
+    handleScroll();
+
+    document.querySelectorAll('a[href*="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+        var target = link.getAttribute('href');
+
         // Check if it's an internal anchor link (starts with #)
         if (target.startsWith('#')) {
+            const targetElement = document.querySelector(target);
+            if (!targetElement) return;
             e.preventDefault();
-            
+
             // Check if target is work-experience section
             if (target === '#work-experience') {
                 // Instant scroll for work experience
-                $('html, body').scrollTop($(target).offset().top);
+                window.scrollTo(0, targetElement.offsetTop);
             } else {
                 // Smooth scroll for other sections
-                $('html, body').animate({
-                    scrollTop: $(target).offset().top,
-                }, 500, 'linear')
+                window.scrollTo({
+                    top: targetElement.offsetTop,
+                    behavior: 'smooth'
+                });
             }
         }
         // If it's not an internal anchor link (like /work-experience.html), let it work normally
+        });
     });
 
     // <!-- emailjs to mail contact form data -->
-    $("#contact-form").submit(function (event) {
+    const contactForm = document.querySelector("#contact-form");
+    if (contactForm && window.emailjs) {
+    contactForm.addEventListener('submit', function (event) {
         emailjs.init("user_TTDmetQLYgWCLzHTDgqxm");
 
         emailjs.sendForm('contact_service', 'template_contact', '#contact-form')
@@ -66,51 +86,102 @@ $(document).ready(function () {
             });
         event.preventDefault();
     });
+    }
     // <!-- emailjs to mail contact form data -->
 
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMainNavigation);
+} else {
+    initMainNavigation();
+}
 
 document.addEventListener('visibilitychange',
     function () {
         if (document.visibilityState === "visible") {
-            document.title = "Portfolio | Shivendra Tiwari";
-            $("#favicon").attr("href", "assets/images/favicon.png");
+            document.title = "Portfolio | Riya Tiwari";
+            const favicon = document.querySelector("#favicon");
+            if (favicon) favicon.setAttribute("href", "assets/images/favicon.png");
         }
         else {
             document.title = "Come Back To Portfolio";
-            $("#favicon").attr("href", "assets/images/favhand.png");
+            const favicon = document.querySelector("#favicon");
+            if (favicon) favicon.setAttribute("href", "assets/images/favhand.png");
         }
     });
 
 
 // <!-- typed js effect starts -->
-var typed = new Typed(".typing-text", {
-    strings: ["frontend development", "backend development", "web designing", "android development", "web development"],
-    loop: true,
-    typeSpeed: 50,
-    backSpeed: 25,
-    backDelay: 500,
-});
+if (window.Typed && document.querySelector(".typing-text")) {
+    new Typed(".typing-text", {
+        strings: ["finance and marketing role"],
+        loop: true,
+        typeSpeed: 50,
+        backSpeed: 25,
+        backDelay: 500,
+    });
+}
 // <!-- typed js effect ends -->
 
+const fallbackSkills = [
+    { name: "MS Excel", icon: "https://img.icons8.com/color/48/000000/microsoft-excel-2019--v1.png" },
+    { name: "MS Word", icon: "https://img.icons8.com/color/48/000000/microsoft-word-2019--v1.png" },
+    { name: "MS PowerPoint", icon: "https://img.icons8.com/color/48/000000/microsoft-powerpoint-2019--v1.png" },
+    { name: "Data Entry", icon: "https://img.icons8.com/color/48/000000/data-configuration.png" },
+    { name: "Financial Analysis", icon: "./assets/images/skills/financial-analysis.svg" },
+    { name: "Market Research", icon: "./assets/images/skills/market-research.svg" },
+    { name: "Business Communication", icon: "https://img.icons8.com/color/48/000000/communication.png" },
+    { name: "Tally Prime", icon: "https://img.icons8.com/color/48/000000/accounting.png" },
+    { name: "Google Sheets", icon: "https://img.icons8.com/color/48/000000/google-sheets.png" },
+    { name: "Report Writing", icon: "https://img.icons8.com/color/48/000000/document--v1.png" },
+    { name: "CCC Certified", icon: "https://img.icons8.com/color/48/000000/certificate.png" },
+    { name: "Hindi", icon: "https://img.icons8.com/color/48/000000/language.png" },
+    { name: "English", icon: "https://img.icons8.com/color/48/000000/great-britain.png" }
+];
+
+const fallbackProjects = [
+    {
+        name: "Impact of Social Media on Consumer Behaviour",
+        desc: "Independent research study on how social media influences consumer buying behaviour across digital touchpoints.",
+        image: "social.jpeg",
+        category: "research",
+        links: { view: "#", code: "#" }
+    },
+    {
+        name: "Sales & Pricing Analysis - R Bags Pvt Ltd",
+        desc: "Field project covering client interactions, order processing, sales analysis, pricing analysis, and profit-margin impact.",
+        image: "Sales (1).jpeg",
+        category: "finance",
+        links: { view: "#", code: "#" }
+    }
+];
+
 async function fetchData(type = "skills") {
-    let response
-    type === "skills" ?
-        response = await fetch("skills.json")
-        :
-        response = await fetch("./projects/projects.json")
-    const data = await response.json();
-    return data;
+    const fallbackData = type === "skills" ? fallbackSkills : fallbackProjects;
+    const url = type === "skills" ? "skills.json" : "projects/projects.json";
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) return fallbackData;
+
+        const data = await response.json();
+        return Array.isArray(data) && data.length ? data : fallbackData;
+    } catch (error) {
+        return fallbackData;
+    }
 }
 
 function showSkills(skills) {
     let skillsContainer = document.getElementById("skillsContainer");
+    if (!skillsContainer) return;
+
     let skillHTML = "";
     skills.forEach(skill => {
         skillHTML += `
         <div class="bar">
               <div class="info">
-                <img src=${skill.icon} alt="skill" />
+                <img src="${skill.icon}" alt="${skill.name}" />
                 <span>${skill.name}</span>
               </div>
             </div>`
@@ -120,11 +191,19 @@ function showSkills(skills) {
 
 function showProjects(projects) {
     let projectsContainer = document.querySelector("#work .box-container");
+    if (!projectsContainer || !Array.isArray(projects) || !projects.length) return;
+
     let projectHTML = "";
     projects.slice(0, 10).filter(project => project.category != "android").forEach(project => {
+        const imagePath = project.image.includes(".")
+            ? `./assets/images/projects/${project.image}`
+            : `./assets/images/projects/${project.image}.png`;
+        const viewLink = project.links && project.links.view ? project.links.view : "#";
+        const codeLink = project.links && project.links.code ? project.links.code : "#";
+
         projectHTML += `
         <div class="box tilt">
-      <img draggable="false" src="/assets/images/projects/${project.image}.png" alt="project" />
+      <img draggable="false" src="${imagePath}" alt="${project.name}" />
       <div class="content">
         <div class="tag">
         <h3>${project.name}</h3>
@@ -132,8 +211,8 @@ function showProjects(projects) {
         <div class="desc">
           <p>${project.desc}</p>
           <div class="btns">
-            <a href="${project.links.view}" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="${project.links.code}" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
+            <a href="${viewLink}" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
+            <a href="${codeLink}" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
           </div>
         </div>
       </div>
@@ -142,21 +221,25 @@ function showProjects(projects) {
     projectsContainer.innerHTML = projectHTML;
 
     // <!-- tilt js effect starts -->
-    VanillaTilt.init(document.querySelectorAll(".tilt"), {
-        max: 15,
-    });
+    if (window.VanillaTilt) {
+        VanillaTilt.init(document.querySelectorAll(".tilt"), {
+            max: 15,
+        });
+    }
     // <!-- tilt js effect ends -->
 
     /* ===== SCROLL REVEAL ANIMATION ===== */
-    const srtop = ScrollReveal({
-        origin: 'top',
-        distance: '80px',
-        duration: 1000,
-        reset: true
-    });
+    if (window.ScrollReveal) {
+        const srtop = ScrollReveal({
+            origin: 'top',
+            distance: '80px',
+            duration: 1000,
+            reset: true
+        });
 
-    /* SCROLL PROJECTS */
-    srtop.reveal('.work .box', { interval: 200 });
+        /* SCROLL PROJECTS */
+        srtop.reveal('.work .box', { interval: 200 });
+    }
 
 }
 
@@ -169,9 +252,11 @@ fetchData("projects").then(data => {
 });
 
 // <!-- tilt js effect starts -->
-VanillaTilt.init(document.querySelectorAll(".tilt"), {
-    max: 15,
-});
+if (window.VanillaTilt) {
+    VanillaTilt.init(document.querySelectorAll(".tilt"), {
+        max: 15,
+    });
+}
 // <!-- tilt js effect ends -->
 
 
@@ -218,48 +303,50 @@ var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
 
 
 /* ===== SCROLL REVEAL ANIMATION ===== */
-const srtop = ScrollReveal({
-    origin: 'top',
-    distance: '80px',
-    duration: 1000,
-    reset: true
-});
+if (window.ScrollReveal) {
+    const srtop = ScrollReveal({
+        origin: 'top',
+        distance: '80px',
+        duration: 1000,
+        reset: true
+    });
 
-/* SCROLL HOME */
-srtop.reveal('.home .content h3', { delay: 200 });
-srtop.reveal('.home .content p', { delay: 200 });
-srtop.reveal('.home .content .btn', { delay: 200 });
+    /* SCROLL HOME */
+    srtop.reveal('.home .content h3', { delay: 200 });
+    srtop.reveal('.home .content p', { delay: 200 });
+    srtop.reveal('.home .content .btn', { delay: 200 });
 
-srtop.reveal('.home .image', { delay: 400 });
-srtop.reveal('.home .linkedin', { interval: 600 });
-srtop.reveal('.home .github', { interval: 800 });
-srtop.reveal('.home .twitter', { interval: 1000 });
-srtop.reveal('.home .telegram', { interval: 600 });
-srtop.reveal('.home .instagram', { interval: 600 });
-srtop.reveal('.home .dev', { interval: 600 });
+    srtop.reveal('.home .image', { delay: 400 });
+    srtop.reveal('.home .linkedin', { interval: 600 });
+    srtop.reveal('.home .github', { interval: 800 });
+    srtop.reveal('.home .twitter', { interval: 1000 });
+    srtop.reveal('.home .telegram', { interval: 600 });
+    srtop.reveal('.home .instagram', { interval: 600 });
+    srtop.reveal('.home .dev', { interval: 600 });
 
-/* SCROLL ABOUT */
-srtop.reveal('.about .content h3', { delay: 200 });
-srtop.reveal('.about .content .tag', { delay: 200 });
-srtop.reveal('.about .content p', { delay: 200 });
-srtop.reveal('.about .content .box-container', { delay: 200 });
-srtop.reveal('.about .content .resumebtn', { delay: 200 });
+    /* SCROLL ABOUT */
+    srtop.reveal('.about .content h3', { delay: 200 });
+    srtop.reveal('.about .content .tag', { delay: 200 });
+    srtop.reveal('.about .content p', { delay: 200 });
+    srtop.reveal('.about .content .box-container', { delay: 200 });
+    srtop.reveal('.about .content .resumebtn', { delay: 200 });
 
 
-/* SCROLL SKILLS */
-srtop.reveal('.skills .container', { interval: 200 });
-srtop.reveal('.skills .container .bar', { delay: 400 });
+    /* SCROLL SKILLS */
+    srtop.reveal('.skills .container', { interval: 200 });
+    srtop.reveal('.skills .container .bar', { delay: 400 });
 
-/* SCROLL EDUCATION */
-srtop.reveal('.education .box', { interval: 200 });
+    /* SCROLL EDUCATION */
+    srtop.reveal('.education .box', { interval: 200 });
 
-/* SCROLL PROJECTS */
-srtop.reveal('.work .box', { interval: 200 });
+    /* SCROLL PROJECTS */
+    srtop.reveal('.work .box', { interval: 200 });
 
-/* SCROLL EXPERIENCE */
-srtop.reveal('.experience .timeline', { delay: 400 });
-srtop.reveal('.experience .timeline .container', { interval: 400 });
+    /* SCROLL EXPERIENCE */
+    srtop.reveal('.experience .timeline', { delay: 400 });
+    srtop.reveal('.experience .timeline .container', { interval: 400 });
 
-/* SCROLL CONTACT */
-srtop.reveal('.contact .container', { delay: 400 });
-srtop.reveal('.contact .container .form-group', { delay: 400 });
+    /* SCROLL CONTACT */
+    srtop.reveal('.contact .container', { delay: 400 });
+    srtop.reveal('.contact .container .form-group', { delay: 400 });
+}

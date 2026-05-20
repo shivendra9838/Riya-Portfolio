@@ -1,53 +1,98 @@
-$(document).ready(function () {
+function initProjectsNavigation() {
+    const menu = document.querySelector('#menu');
+    const navbar = document.querySelector('.navbar');
+    const scrollTop = document.querySelector('#scroll-top');
 
-    $('#menu').click(function () {
-        $(this).toggleClass('fa-times');
-        $('.navbar').toggleClass('nav-toggle');
-    });
+    if (menu && navbar) {
+        menu.addEventListener('click', function () {
+            menu.classList.toggle('fa-times');
+            navbar.classList.toggle('nav-toggle');
+            menu.textContent = menu.classList.contains('fa-times') ? '×' : '☰';
+        });
+    }
 
-    $(window).on('scroll load', function () {
-        $('#menu').removeClass('fa-times');
-        $('.navbar').removeClass('nav-toggle');
-
-        if (window.scrollY > 60) {
-            document.querySelector('#scroll-top').classList.add('active');
-        } else {
-            document.querySelector('#scroll-top').classList.remove('active');
+    function handleScroll() {
+        if (menu) {
+            menu.classList.remove('fa-times');
+            menu.textContent = '☰';
         }
-    });
-});
+        if (navbar) navbar.classList.remove('nav-toggle');
+
+        if (scrollTop && window.scrollY > 60) {
+            scrollTop.classList.add('active');
+        } else {
+            if (scrollTop) scrollTop.classList.remove('active');
+        }
+    }
+
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('load', handleScroll);
+    handleScroll();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProjectsNavigation);
+} else {
+    initProjectsNavigation();
+}
 
 document.addEventListener('visibilitychange',
     function () {
         if (document.visibilityState === "visible") {
-            document.title = "Projects | Portfolio Shivendra Tiwari";
-            $("#favicon").attr("href", "/assets/images/hero (2).png");
+            document.title = "Projects | Portfolio Riya Tiwari";
+            const favicon = document.querySelector("#favicon");
+            if (favicon) favicon.setAttribute("href", "../assets/images/favicon.png");
         }
         else {
             document.title = "Come Back To Portfolio";
-            $("#favicon").attr("href", "/assets/images/favhand.png");
+            const favicon = document.querySelector("#favicon");
+            if (favicon) favicon.setAttribute("href", "../assets/images/favhand.png");
         }
     });
 
 
 // fetch projects start
+const fallbackProjects = [
+    {
+        name: "Impact of Social Media on Consumer Behaviour",
+        desc: "Independent research study on how social media influences consumer buying behaviour across digital touchpoints.",
+        image: "social.jpeg",
+        category: "research",
+        links: { view: "#", code: "#" }
+    },
+    {
+        name: "Sales & Pricing Analysis - R Bags Pvt Ltd",
+        desc: "Field project covering client interactions, order processing, sales analysis, pricing analysis, and profit-margin impact.",
+        image: "Sales (1).jpeg",
+        category: "finance",
+        links: { view: "#", code: "#" }
+    }
+];
+
 function getProjects() {
     return fetch("projects.json")
-        .then(response => response.json())
-        .then(data => {
-            return data
-        });
+        .then(response => response.ok ? response.json() : fallbackProjects)
+        .then(data => Array.isArray(data) && data.length ? data : fallbackProjects)
+        .catch(() => fallbackProjects);
 }
 
 
 function showProjects(projects) {
     let projectsContainer = document.querySelector(".work .box-container");
+    if (!projectsContainer || !Array.isArray(projects) || !projects.length) return;
+
     let projectsHTML = "";
     projects.forEach(project => {
+        const imagePath = project.image.includes(".")
+            ? `../assets/images/projects/${project.image}`
+            : `../assets/images/projects/${project.image}.png`;
+        const viewLink = project.links && project.links.view ? project.links.view : "#";
+        const codeLink = project.links && project.links.code ? project.links.code : "#";
+
         projectsHTML += `
         <div class="grid-item ${project.category}">
         <div class="box tilt" style="width: 380px; margin: 1rem">
-      <img draggable="false" src="/assets/images/projects/${project.image}.png" alt="project" />
+      <img draggable="false" src="${imagePath}" alt="${project.name}" />
       <div class="content">
         <div class="tag">
         <h3>${project.name}</h3>
@@ -55,8 +100,8 @@ function showProjects(projects) {
         <div class="desc">
           <p>${project.desc}</p>
           <div class="btns">
-            <a href="${project.links.view}" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="${project.links.code}" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
+            <a href="${viewLink}" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
+            <a href="${codeLink}" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
           </div>
         </div>
       </div>
@@ -83,21 +128,23 @@ function showProjects(projects) {
     // srtop.reveal('.work .box', { interval: 200 });
 
     // isotope filter products
-    var $grid = $('.box-container').isotope({
-        itemSelector: '.grid-item',
-        layoutMode: 'fitRows',
-        masonry: {
-            columnWidth: 200
-        }
-    });
+    if (window.jQuery && $.fn.isotope) {
+        var $grid = $('.box-container').isotope({
+            itemSelector: '.grid-item',
+            layoutMode: 'fitRows',
+            masonry: {
+                columnWidth: 200
+            }
+        });
 
-    // filter items on button click
-    $('.button-group').on('click', 'button', function () {
-        $('.button-group').find('.is-checked').removeClass('is-checked');
-        $(this).addClass('is-checked');
-        var filterValue = $(this).attr('data-filter');
-        $grid.isotope({ filter: filterValue });
-    });
+        // filter items on button click
+        $('.button-group').on('click', 'button', function () {
+            $('.button-group').find('.is-checked').removeClass('is-checked');
+            $(this).addClass('is-checked');
+            var filterValue = $(this).attr('data-filter');
+            $grid.isotope({ filter: filterValue });
+        });
+    }
 }
 
 getProjects().then(data => {
